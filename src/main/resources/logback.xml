@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- ============================================================
+         Logback Configuration
+         Sistema de Agendamiento de Citas Médicas
+         ============================================================ -->
+
+    <!-- Propiedad: directorio de logs -->
+    <property name="LOG_DIR"  value="logs" />
+    <property name="LOG_FILE" value="${LOG_DIR}/sistema-citas.log" />
+
+    <!-- ============================================================
+         APPENDER: Archivo con rotación diaria
+         ============================================================ -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_FILE}</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- Rotación diaria; mantiene 30 días de historial -->
+            <fileNamePattern>${LOG_DIR}/sistema-citas.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>500MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ============================================================
+         APPENDER: Consola (para desarrollo)
+         ============================================================ -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %highlight(%-5level) %cyan(%logger{36}) - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ============================================================
+         LOGGER específico para el paquete DAO: nivel DEBUG
+         ============================================================ -->
+    <logger name="dao" level="DEBUG" additivity="false">
+        <appender-ref ref="FILE" />
+        <appender-ref ref="CONSOLE" />
+    </logger>
+
+    <!-- ============================================================
+         LOGGER específico para el paquete controller: nivel INFO
+         ============================================================ -->
+    <logger name="controller" level="INFO" additivity="false">
+        <appender-ref ref="FILE" />
+        <appender-ref ref="CONSOLE" />
+    </logger>
+
+    <!-- ============================================================
+         LOGGER específico para el paquete util: nivel INFO
+         ============================================================ -->
+    <logger name="util" level="INFO" additivity="false">
+        <appender-ref ref="FILE" />
+        <appender-ref ref="CONSOLE" />
+    </logger>
+
+    <!-- ============================================================
+         ROOT LOGGER: nivel INFO por defecto
+         ============================================================ -->
+    <root level="INFO">
+        <appender-ref ref="FILE" />
+        <appender-ref ref="CONSOLE" />
+    </root>
+
+</configuration>

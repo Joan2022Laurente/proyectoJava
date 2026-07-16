@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>CitasMedicas</display-name>
+    <description>
+        Sistema de Agendamiento de Citas Médicas
+        Posta Médica Jesús Oropeza Chonta — Puente Piedra, Lima, Perú
+    </description>
+
+    <!-- ============================================================
+    PÁGINA DE BIENVENIDA
+    ============================================================ -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ============================================================
+    MAPEO DE SERVLETS
+    ============================================================ -->
+
+    <!-- LoginServlet -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>controller.LoginServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <!-- LogoutServlet -->
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>controller.LogoutServlet</servlet-class>
+        <load-on-startup>2</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <!-- RegistroServlet -->
+    <servlet>
+        <servlet-name>RegistroServlet</servlet-name>
+        <servlet-class>controller.RegistroServlet</servlet-class>
+        <load-on-startup>3</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RegistroServlet</servlet-name>
+        <url-pattern>/registro</url-pattern>
+    </servlet-mapping>
+
+    <!-- CitaServlet -->
+    <servlet>
+        <servlet-name>CitaServlet</servlet-name>
+        <servlet-class>controller.CitaServlet</servlet-class>
+        <load-on-startup>4</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CitaServlet</servlet-name>
+        <url-pattern>/citas</url-pattern>
+    </servlet-mapping>
+
+    <!-- MedicoServlet (panel admin) -->
+    <servlet>
+        <servlet-name>MedicoServlet</servlet-name>
+        <servlet-class>controller.MedicoServlet</servlet-class>
+        <load-on-startup>5</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>MedicoServlet</servlet-name>
+        <url-pattern>/admin</url-pattern>
+    </servlet-mapping>
+
+    <!-- ReporteServlet -->
+    <servlet>
+        <servlet-name>ReporteServlet</servlet-name>
+        <servlet-class>controller.ReporteServlet</servlet-class>
+        <load-on-startup>6</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ReporteServlet</servlet-name>
+        <url-pattern>/reporte</url-pattern>
+    </servlet-mapping>
+
+    <!-- ============================================================
+    MAPPINGS de dashboards (redirigen directamente a JSP con
+    verificación de sesión dentro de cada JSP)
+    ============================================================ -->
+    <servlet>
+        <servlet-name>DashboardPacienteServlet</servlet-name>
+        <servlet-class>controller.DashboardPacienteServlet</servlet-class>
+        <load-on-startup>7</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DashboardPacienteServlet</servlet-name>
+        <url-pattern>/dashboard-paciente</url-pattern>
+    </servlet-mapping>
+
+    <!-- DashboardMedicoServlet — CORRECCIÓN: faltaba este mapeo, causaba 404 al login de médicos -->
+    <servlet>
+        <servlet-name>DashboardMedicoServlet</servlet-name>
+        <servlet-class>controller.DashboardMedicoServlet</servlet-class>
+        <load-on-startup>8</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DashboardMedicoServlet</servlet-name>
+        <url-pattern>/dashboard-medico</url-pattern>
+    </servlet-mapping>
+
+    <!-- ============================================================
+    CONFIGURACIÓN DE SESIÓN
+    ============================================================ -->
+    <session-config>
+        <!-- Tiempo máximo de inactividad: 30 minutos -->
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>false</secure><!-- cambiar a true en producción con HTTPS -->
+        </cookie-config>
+    </session-config>
+
+    <!-- ============================================================
+    PÁGINAS DE ERROR PERSONALIZADAS
+    ============================================================ -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>403</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <exception-type>java.lang.Exception</exception-type>
+        <location>/error.jsp</location>
+    </error-page>
+
+    <!-- ============================================================
+    CONFIGURACIÓN DE CODIFICACIÓN
+    ============================================================ -->
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>controller.EncodingFilter</filter-class>
+        <init-param>
+            <param-name>encoding</param-name>
+            <param-value>UTF-8</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    
+    
+    
+    
+
+</web-app>

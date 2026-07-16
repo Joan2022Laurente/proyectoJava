@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ticket-cita" pageWidth="226" pageHeight="300" columnWidth="206" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10" uuid="7a66f0b0-ccf4-43ea-9f8a-c637afb4c423">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="P_FECHA_CITA" class="java.lang.String"/>
+	<parameter name="P_HORA_CITA" class="java.lang.String"/>
+	<parameter name="P_MEDICO" class="java.lang.String"/>
+	<parameter name="P_ESPECIALIDAD" class="java.lang.String"/>
+	<parameter name="P_TIPO_ATENCION" class="java.lang.String"/>
+	<parameter name="P_PACIENTE" class="java.lang.String"/>
+	<parameter name="P_ESTADO" class="java.lang.String"/>
+	<parameter name="P_FECHA_IMPRESION" class="java.lang.String"/>
+	<parameter name="P_HORA_IMPRESION" class="java.lang.String"/>
+	<parameter name="P_ID_CITA" class="java.lang.String"/>
+	<queryString><![CDATA[]]></queryString>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="60" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="206" height="25" uuid="b2c45db5-05df-4228-a400-983177341e3d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[POSTA MÉDICA 
+JESÚS OROPEZA CHONTA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="25" width="206" height="15" forecolor="#333333" uuid="55c6ba02-4fc9-4df1-bcc2-601e3b6eb41a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TICKET DE CITA]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="40" width="206" height="15" uuid="4fa72166-5de3-4c90-9b8b-e7b0a7edaf66"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["N° " + $P{P_ID_CITA}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="58" width="206" height="1" uuid="69a5a3a5-bc15-46aa-bd5a-9fcff60882e3"/>
+				<graphicElement>
+					<pen lineWidth="1.0" lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
+		</band>
+	</title>
+	<detail>
+		<band height="140" splitType="Stretch">
+			<!-- Paciente -->
+			<staticText>
+				<reportElement x="0" y="5" width="65" height="15" forecolor="#555555" uuid="766f60a1-432a-431f-bc45-bfdfab167fde"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Paciente:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="65" y="5" width="141" height="15" forecolor="#333333" uuid="744a42b1-5dc0-449a-bd9b-c43af07886a1"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{P_PACIENTE}]]></textFieldExpression>
+			</textField>
+
+			<!-- Especialidad -->
+			<staticText>
+				<reportElement x="0" y="20" width="65" height="15" forecolor="#555555" uuid="a1d48c82-ef35-4db2-9d33-4f0e0c03f568"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Especialidad:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="65" y="20" width="141" height="15" forecolor="#333333" uuid="c24a61b8-6e5a-4e20-918d-69b0d2d3a33d"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{P_ESPECIALIDAD}]]></textFieldExpression>
+			</textField>
+
+			<!-- Medico -->
+			<staticText>
+				<reportElement x="0" y="35" width="65" height="15" forecolor="#555555" uuid="88a53e6d-6258-4db8-9990-28bba4cc50bb"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Médico:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="65" y="35" width="141" height="15" forecolor="#333333" uuid="c24a61b8-6e5a-4e20-918d-69b0d2d3a33d"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{P_MEDICO}]]></textFieldExpression>
+			</textField>
+
+			<!-- Modalidad -->
+			<staticText>
+				<reportElement x="0" y="50" width="65" height="15" forecolor="#555555" uuid="2a1e0c8b-6a58-45a8-b4b6-eb1dc9e1b73e"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Modalidad:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="65" y="50" width="141" height="15" forecolor="#333333" uuid="7b372f77-d610-482f-b44c-1e8c9c0b1154"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{P_TIPO_ATENCION}]]></textFieldExpression>
+			</textField>
+
+			<!-- Estado -->
+			<staticText>
+				<reportElement x="0" y="65" width="65" height="15" forecolor="#555555" uuid="2a1e0c8b-6a58-45a8-b4b6-eb1dc9e1b73e"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Estado:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="65" y="65" width="141" height="15" forecolor="#333333" uuid="7b372f77-d610-482f-b44c-1e8c9c0b1154"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{P_ESTADO}]]></textFieldExpression>
+			</textField>
+
+			<!-- Fecha -->
+			<staticText>
+				<reportElement x="0" y="80" width="65" height="15" forecolor="#555555" uuid="5bc7d0e4-b333-4f9e-b14a-581d6d84f933"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="65" y="80" width="141" height="15" forecolor="#333333" uuid="f2c8d234-712f-45b7-a3f7-92beba8212dc"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{P_FECHA_CITA}]]></textFieldExpression>
+			</textField>
+
+			<!-- Hora -->
+			<staticText>
+				<reportElement x="0" y="95" width="65" height="15" forecolor="#555555" uuid="c2e3d368-88af-4389-9118-a6f9f36f987f"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Hora:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="65" y="95" width="141" height="15" forecolor="#333333" uuid="ab45a90e-b8cd-47d0-bebc-3e2b260e0d5a"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{P_HORA_CITA}]]></textFieldExpression>
+			</textField>
+
+			<line>
+				<reportElement x="0" y="125" width="206" height="1" uuid="d6b05be5-7484-4d8e-90f7-5bdeecfb7bfa"/>
+				<graphicElement>
+					<pen lineWidth="1.0" lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="45" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="206" height="12" forecolor="#555555" uuid="2a11cf8d-2900-47e9-a417-38e21ec8d810"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7"/>
+				</textElement>
+				<text><![CDATA[Documento informativo del Sistema.]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="12" width="206" height="12" forecolor="#555555" uuid="dffb1c85-2e11-4777-aab6-48a1a3641fde"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Impreso el " + $P{P_FECHA_IMPRESION} + " a las " + $P{P_HORA_IMPRESION}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="30" width="206" height="15" forecolor="#333333" uuid="fbcd7041-9430-466d-aba2-2637f849cf1a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Por favor llegar 15 min. antes a su cita.]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+</jasperReport>
